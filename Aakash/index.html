@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aakash Ghimire · Junior Full Stack Developer | CET138</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#full-stack">Skip to the project</a>
+<header>
+  <a class="logo" href="#top" aria-label="Aakash Ghimire home"><span>AG</span> Aakash Ghimire</a>
+  <nav aria-label="Main"><a href="#full-stack">Project</a><a href="#about">About me</a></nav>
+  <span class="status">Open to junior roles</span>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <div class="tag">CET138 &nbsp; / &nbsp; Assignment 01</div>
+      <h1>Aakash <em>Ghimire</em></h1>
+      <p>I’m a graduating student applying for junior full stack roles. I built a small tennis club app to show how I work, from signing up a player to recording a result.</p>
+      <div class="actions"><a class="button" href="#full-stack">Explore my work ↓</a><a class="alt" href="#javascript">Toss a coin <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1H11V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></div>
+    </div>
+    <img src="court.svg" width="600" height="420" alt="Aakash Ghimire on a tennis court illustration">
+  </div>
+  <div class="project"><h2>Centre Court</h2><span>Five working examples</span></div>
+  <nav id="chapters" aria-label="Project examples">
+    <a href="#full-stack"><small>01</small>Full Stack</a>
+    <a href="#html"><small>02</small>HTML</a>
+    <a href="#css"><small>03</small>CSS</a>
+    <a href="#bootstrap"><small>04</small>Bootstrap</a>
+    <a href="#javascript"><small>05</small>JavaScript</a>
+  </nav>
+
+  <section id="full-stack">
+    <article>
+      <h2>What is Full Stack Development?</h2>
+      <p>I work across the full stack when I build the interface, decide how the server handles requests and design how the data is stored. A score on a screen is only one part of that job.</p>
+      <p>My example records one completed tie-break. Enter 7–6, then 8–6. The first score is still in play because a player needs a two-point lead. Send the winning score again to see how I handle a duplicate.</p>
+      <details><summary>Follow the request</summary>
+        <p>My form turns two strings into numbers. I pass the scores to a JavaScript function that plays the role of a server. It checks the rules before writing to a temporary record. The interface reads the status and shows the saved score separately from the inputs.</p>
+        <p>In a deployed app I’d POST JSON to /matches/42/results over HTTPS. I’d check that the signed-in scorer has permission for match 42 and validate the body again. Anyone can change browser-side checks.</p>
+        <p>I’d store match_id, home_points and away_points in a results table. A unique match_id and a single insert would protect against two scorers submitting together. I’d map a duplicate to HTTP 409 and a new row to 201. After a timeout I’d fetch the result before retrying.</p>
+      </details>
+      <details><summary>Inspect the scoring code</summary>
+        <pre><code id="score-source"></code></pre>
+        <p>I reject 9–6 because play would already have stopped at 8–6. My local variable disappears on refresh. Only a real service could share that score between devices.</p>
+      </details>
+    </article>
+    <div class="demo">
+      <div class="cap">Tie-break scorer <small>Simulated API</small></div>
+      <form id="scores">
+        <div class="players">
+          <label>Sam<input id="home" type="number" required min="0" step="1" value="7"></label>
+          <strong>vs</strong>
+          <label>Riya<input id="away" type="number" required min="0" step="1" value="6"></label>
+        </div>
+        <div class="actions"><button>Submit result</button><button type="reset">New match</button></div>
+        <output id="response">POST /matches/42/results</output>
+        <div id="record">No result saved</div>
+      </form>
+    </div>
+  </section>
+
+  <section id="html">
+    <article>
+      <h2>HTML</h2>
+      <p>I use HTML to describe the purpose of each part of the page. My navigation uses links so the browser can keep a history. My form uses a submit button so pressing Enter in a text field works too.</p>
+      <p>Try registering without a session, then try a badly formatted email. HTML handles these checks before my JavaScript reads the fields. Select a session and submit to see a personalised player pass.</p>
+      <details><summary>Read the form markup</summary>
+        <pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input id="email" type="email" name="email"
+       autocomplete="email" required&gt;</code></pre>
+        <p>The label points to a unique id. The name becomes the key in the submitted data. I keep the label visible because a placeholder disappears when I type. I give both radio buttons the same name so only one choice can be active.</p>
+        <p>I use a fieldset and legend to announce the choices as a group. The output element provides feedback without moving keyboard focus. I also use headings in order so someone navigating by heading can find the form.</p>
+      </details>
+      <details><summary>Inspect the confirmation code</summary><pre><code id="form-source"></code></pre>
+        <p>I insert names as plain text. An email input can check syntax but can’t prove someone owns an address. For a real registration I’d validate on the server and email a confirmation link before accepting the sign-up.</p>
+      </details>
+    </article>
+    <div class="demo">
+      <div class="cap">Player registration <small>Local preview</small></div>
+      <form id="register">
+        <p>Use sample details. Nothing is sent or saved to disk by this form.</p>
+        <label for="player">Player name</label>
+        <input id="player" name="player" required maxlength="50" pattern=".*\S.*" autocomplete="name" placeholder="Alex Shah">
+        <label for="email">Email address</label>
+        <input id="email" type="email" name="email" autocomplete="email" required placeholder="alex@example.com">
+        <fieldset><legend>Saturday session</legend>
+          <label><input type="radio" name="session" value="Singles" required> Singles</label>
+          <label><input type="radio" name="session" value="Doubles"> Doubles</label>
+        </fieldset>
+        <div class="actions"><button>Register player</button><button type="reset">Clear</button></div>
+        <output id="pass">Your player pass will appear here.</output>
+      </form>
+    </div>
+  </section>
+
+  <section id="css">
+    <article>
+      <h2>CSS</h2>
+      <p>I wanted one match ticket to fit a narrow sidebar and a wide fixture list. I use a container query so the ticket responds to its own available space, even when the browser window stays the same size.</p>
+      <p>Drag the slider below 340px. I scale wide previews down on small screens. I move the court number below the match details. Switch the colour scheme to see how two custom properties change the ticket without duplicating the layout.</p>
+      <details><summary>Inspect the layout rules</summary>
+        <pre><code>.preview { container-type: inline-size; }
+.ticket {
+  display: grid;
+  gap: 12px;
+}
+@container (min-width: 340px) {
+  .ticket {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}</code></pre>
+        <p>I start with a single column. At 340px the later rule adds a flexible track and a second track sized to its content. I use Flexbox for the controls because I only need a row that can wrap. My page also uses a media query to stack the explanation and demo on smaller screens.</p>
+      </details>
+      <details><summary>How I manage the cascade</summary>
+        <p>I set the ticket colours on its parent and let the custom properties inherit. My clay theme uses an attribute selector alongside the class, so its higher specificity wins over the base class in the same stylesheet.</p>
+        <p>With border-box sizing, a 300px ticket with 20px padding and a 1px border on each side has 258px for content. With content-box the same declaration would occupy 342px. That difference can cause a horizontal scrollbar.</p>
+      </details>
+    </article>
+    <div class="demo">
+      <div class="cap">Match ticket <small>Live CSS</small></div>
+      <div class="pad">
+        <label for="size">Available width</label>
+        <input id="size" type="range" min="190" max="520" value="420">
+        <label for="theme">Court surface</label>
+        <select id="theme"><option value="grass">Grass</option><option value="clay">Clay</option></select>
+        <div class="ticket-stage"><div class="preview">
+          <div class="ticket"><div><small>Saturday · 10:30</small><strong>Sam vs Riya</strong>Club singles</div><b>Court 01</b></div>
+        </div></div>
+        <output id="measure"></output>
+      </div>
+    </div>
+  </section>
+
+  <section id="bootstrap">
+    <article>
+      <h2>Bootstrap Framework</h2>
+      <p>I used Bootstrap’s grid and spacing utilities to build a fixture board. Choose 767px and then 768px. At the second width, the cards share one row. The frame has its own viewport so I can demonstrate the change on a phone.</p>
+      <details><summary>Read the Bootstrap classes</summary>
+        <pre><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-6"&gt;
+    &lt;article class="card h-100 p-3"&gt;
+      Court 01 · Singles
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <p>I place columns inside a row inside a container. Each column occupies 12 of 12 units by default. From the medium breakpoint, six units leave room for a second column. The gutter class sets spacing between columns. Padding lives inside the card and h-100 makes the card fill the height of its column.</p>
+      </details>
+      <details><summary>Why I isolated the framework</summary>
+        <p>Bootstrap’s base styles can change typography and margins throughout a page. I load its stylesheet inside the fixture frame to keep the rest of my design independent. The utility classes saved me time, but I’m shipping more CSS than these two cards need.</p>
+        <p>I pin version 5.3.3 and use an integrity hash for the CDN copy. I use the bundled file for local viewing. The grid and cards work entirely in CSS, so I left out the framework’s JavaScript bundle.</p>
+      </details>
+    </article>
+    <div class="demo">
+      <div class="cap">Fixture board <small>Bootstrap 5</small></div>
+      <div class="pad">
+        <label for="viewport">Frame width</label>
+        <select id="viewport"><option value="360">360px · Mobile</option><option value="767">767px · Below medium</option><option selected value="768">768px · Medium</option></select>
+        <div class="frame"><iframe title="Responsive fixture board" src="fixtures.html"></iframe></div>
+        <p>I scale the preview to fit. <a href="fixtures.html" target="_blank" rel="noopener">View at full size <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1H11V10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="javascript">
+    <article>
+      <h2>JavaScript</h2>
+      <p>I built a coin toss to decide who gets the first choice of serve or side. Pick a call for Sam, then flip. Riya gets the opposite side. I keep a tally so you can check the results across several trials.</p>
+      <p>Try changing the call between flips. I store wins when each flip happens so changing the call never rewrites a previous result.</p>
+      <details><summary>Inspect the coin toss function</summary><pre><code id="flip-source"></code></pre>
+        <p>I split the interval from 0 up to 1 in half. I can pass a function returning 0.499 to force heads or 0.5 to force tails. I use Math.random for this practice tool. I wouldn’t rely on it for a draw with real stakes.</p>
+      </details>
+      <details><summary>Inspect the event and state updates</summary><pre><code id="play-source"></code></pre>
+        <p>My click listener reads the current call, updates a plain object and writes the new values to the DOM. For a batch I update the screen once. The coin animation is optional and never decides the outcome.</p>
+        <p>I check that both win counts add up to the toss count, including after reset. A short run can favour either side. A streak doesn’t increase the chance of getting the opposite result next time.</p>
+      </details>
+    </article>
+    <div class="demo">
+      <div class="cap">Coin toss <small>First choice</small></div>
+      <div class="pad">
+        <label for="call">Sam calls</label>
+        <select id="call"><option>Heads</option><option>Tails</option></select>
+        <div class="coin" aria-hidden="true">AG</div>
+        <div class="stats"><div>Sam wins<b id="sam">0</b></div><div>Tosses<b id="total">0</b></div><div>Riya wins<b id="riya">0</b></div></div>
+        <div class="actions"><button id="flip">Flip coin</button><button id="batch">Run 100</button><button id="clear">Reset</button></div>
+        <output id="winner">Make your call and flip the coin.</output>
+      </div>
+    </div>
+  </section>
+  <div class="pager"><a href="#chapters">All examples ↑</a><a id="next" href="#html">Next · HTML →</a></div>
+  <aside id="about">
+    <div><h2>About me</h2></div>
+    <div><p>I’m Aakash Ghimire. I’m looking for a junior role where I can build interfaces and learn to maintain the services behind them. The part I enjoyed most here was spotting a score that looks plausible but could never happen in a completed tie-break.</p>
+    <p>My next step would be to connect the player pass to a real fixture list and test what happens when two people submit the same result at once.</p>
+    <details><summary>References and credits</summary>
+      <p>These links need an internet connection. I included both third-party licences in the vendor folder.</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN · HTTP status codes</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/forms/">W3C · Accessible forms</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries">MDN · CSS container queries</a></li>
+        <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/">Bootstrap · Grid system</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random">MDN · Math.random()</a></li>
+        <li><a href="https://fonts.google.com/specimen/Manrope">Manrope typeface</a></li>
+      </ul>
+    </details></div>
+  </aside>
+</main>
+<footer>Aakash Ghimire · CET138 <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
